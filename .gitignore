@@ -1,0 +1,36 @@
+node_modules/
+dist/
+.env
+*.local
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build
+*.tsbuildinfo
+output/
+
+# Test
+coverage/
+
+# Logs
+*.log
+
+# Agent
+.agent/
+.agents/
+.claude/settings.local.json
+.codex/skills/openclaw-office-release/
+
+#
+docs/*
+!docs/chloe-hq-implementation-plan.md
+openspec/
+output/playwright/chat-inline-tool-check-1.png

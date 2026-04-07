@@ -1,0 +1,414 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --zone-desk: #f6efe8;
+  --zone-meeting: #f4ecf8;
+  --zone-hotDesk: #f8f2ea;
+  --zone-lounge: #f7f1df;
+  --zone-stroke: #dcc6a0;
+  --zone-label: #7b5d3e;
+  --dot-tooltip-bg: #fffaf4;
+  --dot-tooltip-stroke: #e9dcc8;
+  --dot-tooltip-text: #5b4a3b;
+  --svg-link-color: #b594f4;
+  --shell-bg: linear-gradient(180deg, #fffaf5 0%, #f7efe7 48%, #f2e9dd 100%);
+  --shell-panel: rgba(255, 252, 247, 0.78);
+  --shell-panel-strong: rgba(255, 248, 240, 0.92);
+  --shell-border: rgba(194, 167, 122, 0.35);
+  --shell-text-muted: #7c6a5b;
+  --shell-accent: #b594f4;
+  --shell-accent-soft: rgba(181, 148, 244, 0.14);
+  --shell-gold: #d7b16d;
+}
+
+.dark {
+  --zone-desk: #251f2f;
+  --zone-meeting: #2d2238;
+  --zone-hotDesk: #30251f;
+  --zone-lounge: #332b1f;
+  --zone-stroke: #6f5a7e;
+  --zone-label: #d7c5ef;
+  --dot-tooltip-bg: #221b2b;
+  --dot-tooltip-stroke: #5b496a;
+  --dot-tooltip-text: #f5ecff;
+  --svg-link-color: #d9b6ff;
+  --shell-bg: radial-gradient(circle at top, #34263f 0%, #1f1727 45%, #120f17 100%);
+  --shell-panel: rgba(31, 23, 39, 0.84);
+  --shell-panel-strong: rgba(40, 29, 50, 0.92);
+  --shell-border: rgba(215, 177, 109, 0.28);
+  --shell-text-muted: #cbbad6;
+  --shell-accent: #d9b6ff;
+  --shell-accent-soft: rgba(217, 182, 255, 0.14);
+  --shell-gold: #e6c484;
+}
+
+body {
+  background: var(--shell-bg);
+  color: #2c2230;
+}
+
+.dark body {
+  color: #f7f0ff;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+/* Agent 状态动画 */
+@keyframes agent-pulse {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes agent-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 4px currentColor;
+  }
+  50% {
+    box-shadow: 0 0 14px currentColor;
+  }
+}
+
+@keyframes agent-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes agent-spawn {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes agent-despawn {
+  from {
+    transform: scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: scale(0);
+    opacity: 0;
+  }
+}
+
+@keyframes thinking-dots {
+  0%,
+  80%,
+  100% {
+    opacity: 0.3;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
+@keyframes connection-pulse {
+  0% {
+    stroke-dashoffset: 24;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes ambient-orb {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translate3d(0, -18px, 0) scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes gentle-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes zone-highlight-pulse {
+  0%,
+  100% {
+    opacity: 0.75;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes mission-bar-rise {
+  0%,
+  100% {
+    transform: scaleY(0.72);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes mission-scan {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes beacon-ring {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.25);
+    opacity: 0;
+  }
+}
+
+@keyframes soft-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes selected-bob {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-5px) scale(1.02);
+  }
+}
+
+@keyframes soft-sway {
+  0%,
+  100% {
+    transform: rotate(-1deg);
+  }
+  50% {
+    transform: rotate(1deg);
+  }
+}
+
+@keyframes hover-pop {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes eye-blink {
+  0%,
+  44%,
+  100% {
+    transform: scaleY(1);
+  }
+  46%,
+  48% {
+    transform: scaleY(0.1);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes status-spark {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translateY(-4px) scale(1.1);
+    opacity: 1;
+  }
+}
+
+@keyframes pod-blink {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes flow-dash {
+  to {
+    stroke-dashoffset: -36;
+  }
+}
+
+@keyframes mouth-chat {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.7);
+  }
+}
+
+.ambient-orb {
+  animation: ambient-orb 10s ease-in-out infinite;
+}
+
+.ambient-orb-delayed {
+  animation-delay: 1.6s;
+}
+
+.ambient-orb-slow {
+  animation-duration: 14s;
+}
+
+.gentle-float {
+  animation: gentle-float 3.2s ease-in-out infinite;
+}
+
+.zone-highlight-pulse {
+  animation: zone-highlight-pulse 2.2s ease-in-out infinite;
+}
+
+.mission-bar {
+  transform-origin: bottom;
+  animation: mission-bar-rise 2.4s ease-in-out infinite;
+}
+
+.mission-scan {
+  background-size: 180% 180%;
+  animation: mission-scan 10s linear infinite;
+}
+
+.beacon-ring {
+  transform-origin: center;
+  animation: beacon-ring 1.8s ease-out infinite;
+}
+
+.status-beacon {
+  animation: agent-pulse 1.8s ease-in-out infinite;
+}
+
+.agent-idle-bob {
+  transform-origin: center;
+  animation: soft-bob 3.8s ease-in-out infinite;
+}
+
+.agent-selected-bob {
+  transform-origin: center;
+  animation: selected-bob 2.8s ease-in-out infinite;
+}
+
+.agent-soft-sway {
+  transform-origin: center;
+  animation: soft-sway 4.8s ease-in-out infinite;
+}
+
+.agent-hover-pop {
+  transform-origin: center;
+  animation: hover-pop 160ms ease-out forwards;
+}
+
+.agent-eye-blink {
+  transform-origin: center;
+  animation: eye-blink 5.4s ease-in-out infinite;
+}
+
+.status-spark {
+  transform-origin: center;
+  animation: status-spark 1.8s ease-in-out infinite;
+}
+
+.pod-blink {
+  animation: pod-blink 1.6s ease-in-out infinite;
+}
+
+.flow-dash {
+  animation: flow-dash 3.6s linear infinite;
+}
+
+.mouth-chat {
+  transform-origin: center;
+  animation: mouth-chat 0.8s ease-in-out infinite;
+}
+
+/* Chat dialog slide animations */
+@keyframes chat-slide-up {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes chat-slide-down {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+.animate-slide-up {
+  animation: chat-slide-up 200ms ease-out forwards;
+}
+
+.animate-slide-down {
+  animation: chat-slide-down 150ms ease-in forwards;
+}
